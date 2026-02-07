@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Audio JSON – Hướng dẫn sử dụng</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #f6f7fb; color: #1f2937; }
+    header { background: linear-gradient(135deg, #2563eb, #60a5fa); padding: 24px; color: #ffffff; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { line-height: 1.6; }
+    main { padding: 20px; max-width: 1100px; margin: auto; }
+    .card { background: #ffffff; border-radius: 14px; padding: 18px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .grid { grid-template-columns: 1.2fr .8fr; } }
+    textarea { width: 100%; min-height: 300px; background: #f9fafb; color: #111827; border: 1px solid #d1d5db; border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    button { background: #6a5cff; color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #2a2f55; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #2a2f55; padding: 8px; text-align: left; }
+    th { background: #1e2240; }
+    footer { opacity: .7; font-size: 12px; text-align: center; padding: 20px; }
+    .ok { color: #7CFF9B; }
+    .warn { color: #FFD27C; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📄 STUDY AUDIO – JSON Tool</h1>
+    <p>Tạo & kiểm soát file nghe học tập bằng JSON: tên file, ngôn ngữ, khoảng nghỉ.</p>
+  </header>  <main>
+    <div class="grid">
+      <section class="card">
+        <h2>1) Nhập / Dán JSON</h2>
+        <div style="background:#eff6ff;border-left:6px solid #2563eb;padding:14px 16px;border-radius:10px;margin-bottom:14px;">
+          <p style="margin:0;font-size:15px;line-height:1.6;"><strong>📌 CỐT LÕI CẦN NHỚ:</strong><br>
+          <strong>Bạn có thể viết JSON thủ công</strong>, hoặc <strong>dán toàn bộ hướng dẫn này vào bất kỳ AI nào</strong> và yêu cầu họ <strong>xuất JSON đúng theo chuẩn</strong> để <strong>dán trực tiếp vào phần mềm này</strong>.</p>
+        </div>
+        <p style="color:#374151;margin-bottom:10px;">Ô bên dưới là nơi bạn dán JSON đầu vào. Chỉ cần đúng cấu trúc là hệ thống sẽ hiểu.</p>
+        <textarea id="jsonInput"></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button onclick="loadSample()">Nạp JSON mẫu</button>
+          <button class="secondary" onclick="validate()">Kiểm tra JSON</button>
+        </div>
+        <p id="status"></p>
+      </section><aside class="card">
+    <h2>2) Cách vận hành</h2>
+    <ul>
+      <li>Đọc tuần tự từ trên xuống dưới trong <code>data</code>.</li>
+      <li>Mỗi khối: <b>text</b> → đọc → <b>pause</b> (ms).</li>
+      <li>Tên file đầu ra: <code>output_name</code>. Hệ thống tự thêm <code>.mp3</code>.</li>
+      <li>Nếu trùng tên: tự động đổi thành <code>_1</code>, <code>_2</code>…</li>
+      <li>Thư mục lưu: <code>/sdcard/Download/nghetienganh/</code>.</li>
+    </ul>
+  </aside>
+</div>
+
+<section class="card">
+  <h2>3) Quy chuẩn cấu trúc JSON</h2>
+  <pre style="white-space: pre-wrap; background:#0b0e1a; padding:12px; border-radius:10px;">{
+
+"output_name": "hoc_hien_tai_don_bai_1", "data": [ { "text": "Always", "lang": "en", "pause": 2000 }, { "text": "Luôn luôn", "lang": "vi", "pause": 1000 }, { "text": "I always study English every day", "lang": "en", "pause": 3000 }, { "text": "Tôi luôn luôn học tiếng Anh mỗi ngày", "lang": "vi", "pause": 1000 } ] }</pre> </section>
+
+<section class="card">
+  <h2>4) Giải thích Fields</h2>
+  <table>
+    <thead>
+      <tr><th>Trường</th><th>Kiểu</th><th>Ý nghĩa</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>output_name</td><td>String</td><td>Tên file âm thanh</td><td>Không cần .mp3</td></tr>
+      <tr><td>data</td><td>Array</td><td>Danh sách đoạn đọc</td><td>Đọc theo thứ tự</td></tr>
+      <tr><td>text</td><td>String</td><td>Nội dung đọc</td><td>Từ hoặc câu</td></tr>
+      <tr><td>lang</td><td>String</td><td>Ngôn ngữ</td><td>en, vi</td></tr>
+      <tr><td>pause</td><td>Number</td><td>Khoảng nghỉ (ms)</td><td>1000 = 1 giây</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>5) Gợi ý cấu hình Pause</h2>
+  <ul>
+    <li>Đoán nghĩa: sau EN → <b>2000–3000</b> ms</li>
+    <li>Đối chiếu: sau VI → <b>1000</b> ms</li>
+    <li>Câu dài: <b>4000–5000</b> ms</li>
+  </ul>
+</section>
+
+  </main>  <footer>
+    Mở file HTML là xem hướng dẫn ngay. Không bắt buộc sinh audio tại đây.
+  </footer>  <script>
+    const sample = {
+      output_name: "hoc_hien_tai_don_bai_1",
+      data: [
+        { text: "Always", lang: "en", pause: 2000 },
+        { text: "Luôn luôn", lang: "vi", pause: 1000 },
+        { text: "I always study English every day", lang: "en", pause: 3000 },
+        { text: "Tôi luôn luôn học tiếng Anh mỗi ngày", lang: "vi", pause: 1000 }
+      ]
+    };
+
+    function loadSample() {
+      document.getElementById('jsonInput').value = JSON.stringify(sample, null, 2);
+      setStatus('Đã nạp JSON mẫu.', true);
+    }
+
+    function validate() {
+      const el = document.getElementById('jsonInput');
+      try {
+        const obj = JSON.parse(el.value);
+        if (!obj.output_name || !Array.isArray(obj.data)) throw new Error('Thiếu output_name hoặc data');
+        obj.data.forEach((x, i) => {
+          if (typeof x.text !== 'string' || typeof x.lang !== 'string' || typeof x.pause !== 'number') {
+            throw new Error('Sai cấu trúc tại data[' + i + ']');
+          }
+        });
+        setStatus('JSON hợp lệ ✔️ Có thể dùng cho hệ thống.', true);
+      } catch (e) {
+        setStatus('JSON không hợp lệ ❌ ' + e.message, false);
+      }
+    }
+
+    function setStatus(msg, ok) {
+      const s = document.getElementById('status');
+      s.textContent = msg;
+      s.className = ok ? 'ok' : 'warn';
+    }
+
+    // Auto load sample on first open
+    loadSample();
+  </script></body>
+</html>
